@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexFlow — Manufacturing & Packing Command Suite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand-section">
+      <div class="brand-logo">
+        <!-- SVG Gear/Process Logo -->
+        <svg viewBox="0 0 24 24">
+          <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.47,5.34 14.86,5.08L14.47,2.42C14.43,2.18 14.22,2 13.97,2H9.97C9.72,2 9.51,2.18 9.47,2.42L9.09,5.08C8.48,5.34 7.91,5.66 7.39,6.05L4.9,5.05C4.68,4.96 4.41,5.05 4.29,5.27L2.29,8.73C2.17,8.95 2.22,9.22 2.41,9.37L4.52,11C4.48,11.34 4.45,11.67 4.45,12C4.45,12.33 4.48,12.65 4.52,12.97L2.41,14.63C2.22,14.78 2.17,15.05 2.29,15.27L4.29,18.73C4.41,18.95 4.68,19.04 4.9,18.95L7.39,17.95C7.91,18.34 8.48,18.66 9.09,18.92L9.47,21.58C9.51,21.82 9.72,22 9.97,22H13.97C14.22,22 14.43,21.82 14.47,21.58L14.86,18.92C15.47,18.66 16.04,18.34 16.56,17.95L19.05,18.95C19.27,19.04 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">ApexFlow</div>
+        <div class="brand-tagline">Packing Command Console</div>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li class="nav-item active">
+        <button data-tab="dashboard">
+          <svg viewBox="0 0 24 24" style="fill: currentColor; width: 18px;">
+            <path d="M13,3V9H21V3H13M13,21H21V11H13V21M3,21H11V15H3V21M3,13H11V3H3V13Z"/>
+          </svg>
+          Operational Dashboard
+        </button>
+      </li>
+      <li class="nav-item">
+        <button data-tab="machinery">
+          <svg viewBox="0 0 24 24" style="fill: currentColor; width: 18px;">
+            <path d="M19,19H5V5H19M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M11,7H13V9H11V7M11,11H13V17H11V11Z" />
+          </svg>
+          Machinery Diagnostics
+        </button>
+      </li>
+      <li class="nav-item">
+        <button data-tab="inventory">
+          <svg viewBox="0 0 24 24" style="fill: currentColor; width: 18px;">
+            <path d="M22,16A2,2 0 0,1 20,18H8A2,2 0 0,1 6,16V4A2,2 0 0,1 8,2H20A2,2 0 0,1 22,4V16M20,4H8V16H20V4M4,6A2,2 0 0,0 2,8V20A2,2 0 0,0 4,22H18A2,2 0 0,0 20,20H4V6Z"/>
+          </svg>
+          Material Inventory
+        </button>
+      </li>
+      <li class="nav-item">
+        <button data-tab="copilot">
+          <svg viewBox="0 0 24 24" style="fill: currentColor; width: 18px;">
+            <path d="M21.928 11.607c-.202-.488-.635-.605-.928-.633V8c0-1.103-.897-2-2-2h-6V4.61c.305-.274.5-.668.5-1.11a1.5 1.5 0 0 0-3 0c0 .442.195.836.5 1.11V6H5c-1.103 0-2 .897-2 2v2.997l-.082.006A1 1 0 0 0 1.99 12.006l.01 2.01a1 1 0 0 0 1.082.995L3 15.016V19c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2v-3.984l.001.015a1 1 0 0 0 1.079-1.003l.01-2.01a1 1 0 0 0-.162-.411zM5 19V8h14l.001 11H5z"/>
+            <circle cx="9" cy="13" r="1.25"/>
+            <circle cx="15" cy="13" r="1.25"/>
+            <path d="M10 16h4v1h-4z"/>
+          </svg>
+          AI Copilot
+          <span class="ai-badge-live">GEMINI</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="plant-status-mini">
+        <div class="status-indicator-ring">
+          <div class="status-dot-core" id="globalStatusDot"></div>
+        </div>
+        <div>
+          <div class="status-label" id="globalStatusText">OPERATIONAL</div>
+          <div class="status-subtext">Telemetry Stream Active</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main View Area -->
+  <div class="main-wrapper">
+    <header>
+      <div class="header-title-area">
+        <h1>ApexFlow Pack-Station</h1>
+        <p>Telemetry Node: LINE-A10 (Automated Packaging & Dispatch)</p>
+      </div>
+      
+      <div class="header-telemetry">
+        <div class="telemetry-header-card">
+          <span class="telemetry-header-label">Plant Yield OEE</span>
+          <span class="telemetry-header-value" id="headerOEE">98.4%</span>
+        </div>
+        <div class="telemetry-header-card">
+          <span class="telemetry-header-label">Total Outbound</span>
+          <span class="telemetry-header-value" id="headerOutput">0</span>
+        </div>
+        <div class="telemetry-header-card">
+          <span class="telemetry-header-label">QA Rejects</span>
+          <span class="telemetry-header-value" id="headerDefects" style="color: var(--color-red);">0 pcs</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tab 1: Live Dashboard View -->
+    <main class="tab-content active" id="dashboardTab">
+      
+      <!-- Metrics summary row -->
+      <section class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">Production Rate</span>
+            <div class="metric-icon-bg">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,18H6V14H12M21,14V12H3V14L5,20H19L21,14M12,2H6V6H12M21,6V4H3V6L5,12H19L21,6Z"/></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="statRate">45 /m</div>
+          <div class="metric-trend trend-up">
+            ▲ 4.2% from standard target
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">Units Dispatched</span>
+            <div class="metric-icon-bg green">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3,3V9H9V3H3M5,5H7V7H5V5M3,10V21H21V10H3M5,12H19V19H5V12M15,14H17V17H15V14M11,14H13V17H11V14Z"/></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="statProcessed">0</div>
+          <div class="metric-trend trend-stable">
+            ● Normal throughput velocity
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">Quality Defections</span>
+            <div class="metric-icon-bg red">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 14H11V9H13M13 18H11V16H13M1 21H23L12 2L1 21Z"/></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="statRejects" style="color: var(--color-red);">0</div>
+          <div class="metric-trend trend-down" id="statRejectsTrend">
+            ▼ Below critical threshold (0.5%)
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <span class="metric-title">Overall Performance</span>
+            <div class="metric-icon-bg purple" id="statOEERing">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6Z"/></svg>
+            </div>
+          </div>
+          <div class="metric-value" id="statOEE">98.4%</div>
+          <div class="metric-trend trend-up">
+            ▲ Grade-A line performance
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Live Simulation Section -->
+      <section class="interactive-dashboard-grid">
+        
+        <!-- Conveyor Canvas Container -->
+        <div class="card">
+          <div class="card-title">
+            <span>LIVE CONVEYOR SIMULATOR</span>
+            <span class="card-subtitle">REALTIME PACKING SCHEMATIC</span>
+          </div>
+          <div class="simulation-arena">
+            <canvas id="conveyorCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Simulation Speed and Control Deck -->
+        <div class="card controls-card">
+          <div class="card-title" style="margin-bottom: 5px;">
+            <span>LINE CONTROL BAY</span>
+            <span class="card-subtitle">MANUAL OVERRIDES</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Conveyor Feed Speed</span>
+              <span class="control-value-badge" id="speedValue">2x</span>
+            </div>
+            <input type="range" id="speedSlider" min="1" max="5" value="2">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>QA Optical Defect Rate</span>
+              <span class="control-value-badge" id="defectValue">5%</span>
+            </div>
+            <input type="range" id="defectSlider" min="0" max="50" value="5">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <span>Active Product Line</span>
+            </div>
+            <div class="selector-wrapper">
+              <select id="productSelector" class="select-industrial">
+                <option value="smart_device">Smart Controller X1 (Acc: Cyan)</option>
+                <option value="medical_kit">Bio-Diagnostic Kit V2 (Acc: Green)</option>
+                <option value="eco_bottle">HydroFlow Smart Bottle (Acc: Purple)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-grid">
+            <button class="btn btn-primary" id="btnStart">
+              <svg viewBox="0 0 24 24" style="fill: currentColor; width: 14px;"><path d="M8,5.14V19.14L19,12.14L8,5.14Z"/></svg>
+              Start Line
+            </button>
+            <button class="btn btn-secondary" id="btnStop">
+              <svg viewBox="0 0 24 24" style="fill: currentColor; width: 14px;"><path d="M14,19H18V5H14M6,19H10V5H6V19Z"/></svg>
+              Pause
+            </button>
+            <button class="btn btn-danger btn-emergency" id="btnEStop">
+              Emergency Stop (E-STOP)
+            </button>
+          </div>
+        </div>
+
+        <!-- Terminal Logs Panel -->
+        <div class="card terminal-card">
+          <div class="terminal-header">
+            <div class="terminal-title-row">
+              <div class="terminal-status-dot" id="terminalStatusDot"></div>
+              <span style="font-family: var(--font-lcd); font-size: 0.85rem; font-weight: bold; letter-spacing: 0.5px;">LINE AUDIT LOGS - NODE LINE-A10</span>
+            </div>
+            <button class="terminal-clear-btn" id="btnClearLogs">Clear Log</button>
+          </div>
+          <div class="terminal-screen" id="logScreen">
+            <!-- Event Logs appended dynamically -->
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Tab 2: Machinery Diagnostic View -->
+    <main class="tab-content" id="machineryTab">
+      <div class="card-title">
+        <span>UNIT TELEMETRY NODES</span>
+        <span class="card-subtitle">Active Motor Loads & Thermal Limits</span>
+      </div>
+      <!-- Grid items appended dynamically by JS -->
+      <section class="machinery-grid" id="machineryGrid">
+      </section>
+    </main>
+
+    <!-- Tab 3: Inventory Material View -->
+    <main class="tab-content" id="inventoryTab">
+      <section class="inventory-grid">
+        
+        <!-- Table Inventory Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>PACK-MATERIAL INVENTORY</span>
+            <span class="card-subtitle">Threshold alert level: 25%</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Material / Item Description</th>
+                  <th>Supply Status</th>
+                  <th>Quantity</th>
+                  <th>Threshold Gauge</th>
+                  <th>Operations</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <!-- Appended dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Statistics & Performance Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>PACKING VELOCITY RATE</span>
+            <span class="card-subtitle">Throughput (Units per Hour)</span>
+          </div>
+          <div class="custom-chart-container" id="throughputChart">
+            <!-- Render custom bars -->
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Tab 4: AI Copilot View -->
+    <main class="tab-content" id="copilotTab">
+      <section class="copilot-layout">
+
+        <!-- Chat Interface -->
+        <div class="card copilot-chat-card">
+          <div class="card-title">
+            <span>
+              <svg viewBox="0 0 24 24" style="fill: var(--color-teal); width: 18px; vertical-align: middle; margin-right: 8px;">
+                <path d="M21.928 11.607c-.202-.488-.635-.605-.928-.633V8c0-1.103-.897-2-2-2h-6V4.61c.305-.274.5-.668.5-1.11a1.5 1.5 0 0 0-3 0c0 .442.195.836.5 1.11V6H5c-1.103 0-2 .897-2 2v2.997l-.082.006A1 1 0 0 0 1.99 12.006l.01 2.01a1 1 0 0 0 1.082.995L3 15.016V19c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2v-3.984l.001.015a1 1 0 0 0 1.079-1.003l.01-2.01a1 1 0 0 0-.162-.411zM5 19V8h14l.001 11H5z"/>
+                <circle cx="9" cy="13" r="1.25"/>
+                <circle cx="15" cy="13" r="1.25"/>
+                <path d="M10 16h4v1h-4z"/>
+              </svg>
+              AI OPERATIONS COPILOT
+            </span>
+            <span class="card-subtitle">POWERED BY GOOGLE GEMINI</span>
+          </div>
+          <div class="copilot-messages" id="copilotMessages">
+            <div class="copilot-msg ai">
+              <div class="copilot-msg-avatar">AI</div>
+              <div class="copilot-msg-body">
+                <div class="copilot-msg-name">Gemini Operations Analyst</div>
+                <div class="copilot-msg-text">Welcome, Operator. I'm your AI-powered manufacturing copilot. I have real-time access to all line telemetry, machinery diagnostics, and inventory data. Ask me anything — from root cause analysis on defects, to predictive maintenance schedules, to generating shift performance reports.</div>
+              </div>
+            </div>
+          </div>
+          <div class="copilot-input-area">
+            <input type="text" id="copilotInput" class="copilot-text-input" placeholder="Ask about line performance, defect analysis, maintenance..." />
+            <button class="btn btn-primary copilot-send-btn" id="btnCopilotSend">
+              <svg viewBox="0 0 24 24" style="fill: currentColor; width: 16px;"><path d="M2,21L23,12L2,3V10L17,12L2,14V21Z"/></svg>
+            </button>
+          </div>
+          <div class="copilot-quick-actions">
+            <button class="copilot-quick-btn" data-prompt="Generate a full shift performance report based on current telemetry data.">📊 Shift Report</button>
+            <button class="copilot-quick-btn" data-prompt="Analyze the current defect rate and suggest root causes and corrective actions.">🔍 Defect Analysis</button>
+            <button class="copilot-quick-btn" data-prompt="Review all machinery diagnostics and recommend a predictive maintenance schedule.">🔧 Maintenance Plan</button>
+            <button class="copilot-quick-btn" data-prompt="Evaluate current inventory levels and suggest optimal reorder quantities and timing.">📦 Inventory Forecast</button>
+            <button class="copilot-quick-btn" data-prompt="What actions can I take right now to improve OEE by at least 3%?">⚡ Optimize OEE</button>
+          </div>
+        </div>
+
+        <!-- AI Insights Sidebar -->
+        <div class="card copilot-insights-card">
+          <div class="card-title">
+            <span>LIVE AI INSIGHTS</span>
+            <span class="card-subtitle">AUTO-GENERATED</span>
+          </div>
+          <div class="ai-insights-feed" id="aiInsightsFeed">
+            <div class="ai-insight-item">
+              <div class="ai-insight-icon">💡</div>
+              <div class="ai-insight-content">
+                <div class="ai-insight-title">System Initialized</div>
+                <div class="ai-insight-text">AI monitoring active. Insights will appear here as the line operates.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating AI Toast Overlay -->
+  <div class="ai-toast-container" id="aiToastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
